@@ -42,7 +42,7 @@ Ser-Net is also available for Android: a `VpnService` tunnel, per-app routing, a
 - Repository and docs: [bgkv44/Ser-Net-android](https://github.com/bgkv44/Ser-Net-android)
 - Download APKs: [releases page](https://github.com/bgkv44/Ser-Net-android/releases) — current version `1.0.0-beta.1.6`, builds for `arm64-v8a`, `armeabi-v7a`, `x86` and `x86_64`.
 
-The Android build ships separately from Windows and keeps its own version line: its own app, service and versionCode.
+The Android build ships separately from Windows and keeps its own version line: its own app and versionCode.
 
 ## Screenshots
 
@@ -150,7 +150,7 @@ Commands control the app from a shortcut, script or another application. Replace
 | `sernet://routing/mode/selective` | Enable Selected only. |
 | `sernet://routing/add/{base64}` | Import rules from base64url: JSON arrays `proxy`/`direct`/`block`, or a plain list. |
 
-The in-app reference with copy buttons lives under **Settings → Ser-Net commands**.
+The in-app reference with copy buttons lives under **Settings → “URL schemes”**.
 
 ## Settings
 
