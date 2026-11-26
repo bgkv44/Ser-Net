@@ -131,12 +131,9 @@ On Windows, changes made during an active connection are marked as pending and a
 
 ## Android
 
-The Android app is a separate build on the same Xray-core, using a system VPN tunnel instead of the Windows proxy and service.
+The Android app is a separate build on the same Xray-core: a system VPN tunnel instead of the Windows proxy and service.
 
-- **Version:** `1.0.0-beta.1.6`, versionCode `1000009`.
-- **Requirements:** Android 7.0 or newer, a provider link or subscription, and permission to create a VPN connection.
-- **Included:** subscriptions by link, clipboard and QR code; server latency checks; per-app routing; notification with pause and disconnect; quick settings tile; connection and core logs; ad-domain blocking; light and dark themes.
-- **Not included:** system proxy, Ser-Net service, launch at boot and `sernet://` commands — those are Windows-only.
+There is no system proxy, Ser-Net service, launch at boot or `sernet://` commands on Android — those are Windows-only. The version is in the table above.
 
 ### Which APK to download
 
@@ -197,8 +194,7 @@ All APKs are signed with the same key, so a new build installs over the previous
 
 1. On the start screen paste a subscription link or scan a QR code, then load the server list.
 2. Pick a server and press the connect button; Android shows the VPN connection request.
-3. Choose a routing mode in settings. For Selected only, tick the apps allowed to use the tunnel.
-4. Control the connection from the notification or the Ser-Net quick settings tile.
+3. Control the connection from the notification or the Ser-Net quick settings tile.
 
 ## `sernet://` commands
 
@@ -220,7 +216,7 @@ Commands work in the Windows version only: they control the app from a shortcut,
 | `sernet://routing/mode/selective` | Enable Selected only. |
 | `sernet://routing/add/{base64}` | Import rules from base64url: JSON arrays `proxy`/`direct`/`block`, or a plain list. |
 
-The in-app reference with copy buttons lives under **Settings → Ser-Net commands**.
+The in-app reference with copy buttons lives under **Settings → “URL schemes”**.
 
 ## Settings
 
@@ -236,11 +232,10 @@ The in-app reference with copy buttons lives under **Settings → Ser-Net comman
 
 **Android**
 
-- **Apps through VPN** — app lists for All traffic and Selected only modes.
-- **Ad-domain blocking** — available in the app settings.
+- **Route** — app lists for All traffic and Selected only, plus ad-domain blocking.
 - **Appearance** — light and dark theme.
 - **Logs** — connection and Xray journals for diagnostics.
-- **About** — version and build details.
+- **About** — version, core and HWID.
 
 > [!WARNING]
 > A subscription URL is access to your account. Do not post it in chats or attach it to issues. Logs without the link are enough for diagnostics.
@@ -251,7 +246,6 @@ The in-app reference with copy buttons lives under **Settings → Ser-Net comman
 - **Cannot connect on Windows** — try another server and check the connection mode. For TUN, make sure the Ser-Net service is installed.
 - **Cannot connect on Android** — make sure creating a VPN connection is allowed and try another server. MIUI and similar firmware may stop VPN in the background: allow the app to run without restrictions.
 - **A site takes the wrong route** — check the mode, the relevant rule list, and apply pending changes.
-- **An app does not use the VPN on Android** — check the mode and the app list; in Selected only the tunnel works only for ticked apps.
 - **The APK will not install** — download the build for your device architecture; on modern phones that is `arm64-v8a`.
 - **Need details** — open “Settings” → “Logs”, copy the journal and attach it to your report.
 
