@@ -61,7 +61,7 @@
     h1 { max-width: 850px; margin: 15px 0 18px; font-size: clamp(42px, 7vw, 76px); line-height: 1.03; letter-spacing: -.065em; }
     .hero p { max-width: 680px; color: var(--muted); font-size: 18px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .appmap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 26px; max-width: 760px; }
+    .appmap { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 26px; max-width: 980px; }
     .appmap a {
       display: flex; flex-direction: column; gap: 2px; min-width: 0;
       padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
@@ -167,7 +167,7 @@
         <span class="mark" aria-hidden="true">S</span><span>Ser-Net <span style="color:var(--muted);font-weight:500">/ руководство</span></span>
       </a>
       <nav class="nav" aria-label="Навигация по руководству">
-        <a href="#releases" data-open-releases>Релизы</a><a href="#start">Начало</a><a href="#home">Подключение</a><a href="#subscriptions">Подписки</a><a href="#routing">Маршрутизация</a><a href="#settings">Настройки</a><a href="#commands">Команды</a>
+        <a href="#releases" data-open-releases>Релизы</a><a href="#start">Начало</a><a href="#home">Подключение</a><a href="#subscriptions">Подписки</a><a href="#routing">Маршрутизация</a><a href="#android">Android</a><a href="#settings">Настройки</a><a href="#commands">Команды</a>
       </nav>
     </div>
   </header>
@@ -176,7 +176,7 @@
     <div class="wrap hero">
       <div class="eyebrow">Руководство пользователя</div>
       <h1>Ser-Net:<br>подключение, подписки и маршруты.</h1>
-      <p>Короткий гайд по трём экранам приложения: как добавить подписку, подключиться, выбрать сервер и настроить маршрутизацию. Ниже — все команды <code>sernet://</code> и разбор частых ошибок.</p>
+      <p>Короткий гайд по приложению для Windows и Android: как добавить подписку, подключиться, выбрать сервер и настроить маршрутизацию. Ниже — все команды <code>sernet://</code> (только Windows), установка APK и разбор частых ошибок.</p>
       <div class="hero-actions">
         <a class="button primary" href="#start">Быстрый старт <span aria-hidden="true">&nbsp;→</span></a>
         <button class="button" type="button" id="release-toggle" aria-expanded="false" aria-controls="releases">Скачать Ser-Net</button>
@@ -184,9 +184,10 @@
       <nav class="appmap" aria-label="Разделы приложения">
         <a href="#home"><strong>Подключение</strong><span>Старт, серверы, пинг</span></a>
         <a href="#subscriptions"><strong>Подписки</strong><span>Ссылка провайдера, обновление</span></a>
+        <a href="#android"><strong>Android</strong><span>APK, приложения, отличия</span></a>
         <a href="#settings"><strong>Настройки</strong><span>Режим, маршруты, логи</span></a>
       </nav>
-      <div class="hero-note">Инструкция для Windows-версии: названия кнопок совпадают с интерфейсом приложения.</div>
+      <div class="hero-note">Руководство для Windows и Android: названия кнопок совпадают с интерфейсом приложения, отличия платформ отмечены отдельно.</div>
     </div>
 
     <section class="wrap releases" id="releases" aria-labelledby="releases-title" hidden>
@@ -197,13 +198,19 @@
         </div>
         <button class="button" type="button" data-releases-toggle>Свернуть список</button>
       </div>
-      <p class="lead">Список загружается из GitHub: здесь только опубликованные релизы проекта. Текущие сборки помечены как бета — это тестовые версии.</p>
+      <p class="lead">Списки загружаются из GitHub: здесь только опубликованные релизы. Текущие сборки помечены как бета — это тестовые версии.</p>
+      <h3>Windows</h3>
       <div class="release-list" id="release-list" aria-live="polite" aria-busy="true">
         <p class="release-status">Загружаем последние релизы…</p>
       </div>
+      <h3>Android</h3>
+      <div class="release-list" id="android-release-list" aria-live="polite" aria-busy="true">
+        <p class="release-status">Загружаем последние релизы…</p>
+      </div>
       <div class="release-help">
-        <p><strong>Что скачивать:</strong> установщик <code>.exe</code> — обычная установка в систему; портативный <code>.zip</code> — распаковать в папку и запустить без установки.</p>
-        <p>Если файла нужного типа в релизе нет, откройте его страницу. <a href="https://github.com/bgkv44/Ser-Net/releases">Все релизы и примечания на GitHub ↗</a></p>
+        <p><strong>Windows:</strong> установщик <code>.exe</code> — обычная установка в систему; портативный <code>.zip</code> — распаковать в папку и запустить без установки.</p>
+        <p><strong>Android:</strong> один APK под архитектуру устройства — обычно <code>arm64-v8a</code>. Установка и выбор файла описаны в <a href="#android">разделе про Android</a>.</p>
+        <p>Если файла нужного типа в релизе нет, откройте его страницу. <a href="https://github.com/bgkv44/Ser-Net/releases">Релизы Windows ↗</a> · <a href="https://github.com/bgkv44/Ser-Net-android/releases">Релизы Android ↗</a></p>
       </div>
     </section>
 
@@ -217,7 +224,8 @@
         <a href="#routing">4. Режимы и правила</a>
         <a href="#settings">5. Настройки</a>
         <a href="#commands">6. Команды sernet://</a>
-        <a href="#help">7. Если что-то не работает</a>
+        <a href="#android">7. Android</a>
+        <a href="#help">8. Если что-то не работает</a>
       </aside>
 
       <article>
@@ -227,11 +235,11 @@
           <p class="lead">Для работы нужен адрес подписки от вашего VPN-провайдера. Если подписки ещё нет, запросите её у провайдера.</p>
           <ol class="steps">
             <li><strong>Откройте «Подписки»</strong> в нижней навигации приложения.</li>
-            <li>Нажмите <strong>«Добавить подписку»</strong>, вставьте ссылку и нажмите «Загрузить». Можно вставить ссылку прямо из буфера обмена. Загрузка подписки доступна при отключённом VPN.</li>
+            <li>Нажмите <strong>«Добавить подписку»</strong>, вставьте ссылку и нажмите «Загрузить». Можно вставить ссылку прямо из буфера обмена. Загрузка подписки доступна при отключённом VPN. На Android, пока подписок нет, вместо пустого экрана показывается страница «Серверов пока нет» с полем ссылки и кнопками «Вставить» и «QR-код».</li>
             <li>Если подписок несколько, нажмите <strong>«Выбрать»</strong> на нужной. Серверы этой подписки появятся на главном экране.</li>
-            <li>На экране <strong>«Подключение»</strong> выберите сервер и нажмите круглую кнопку питания. Или нажмите «Подключиться к быстрому серверу»: приложение проверит узлы, выберет сервер с наименьшим пингом и попросит подтвердить подключение.</li>
+            <li>На экране <strong>«Подключение»</strong> выберите сервер и нажмите круглую кнопку питания. Или нажмите «Подключиться к быстрому серверу»: приложение проверит узлы, выберет сервер с наименьшим пингом и попросит подтвердить подключение. На Android при первом подключении система спросит разрешение на создание VPN-подключения — без него туннель не запустится.</li>
           </ol>
-          <div class="callout">В Windows для режима TUN может понадобиться установить службу Ser-Net. При установке появится системный запрос UAC. Системный прокси не требует этой службы.</div>
+          <div class="callout"><strong>Windows:</strong> для режима TUN может понадобиться установить службу Ser-Net — при установке появится системный запрос UAC; системный прокси этой службы не требует. <strong>Android:</strong> используется только системный VPN-туннель, отдельная служба не нужна, достаточно разрешения Android на создание VPN-подключения.</div>
         </section>
 
         <section id="home">
@@ -241,8 +249,8 @@
           <div class="cards">
             <div class="card"><h3>Кнопка подключения</h3><p>Показывает состояние VPN. Нажмите «Старт» для подключения или «Стоп» для отключения. Если операция подключения затянулась и появилась кнопка «Отменить подключение», ею можно прервать попытку.</p></div>
             <div class="card"><h3>Сервер и таймер</h3><p>Под текущим статусом отображаются выбранный сервер и длительность подключения.</p></div>
-            <div class="card"><h3>Скорость и трафик</h3><p>Показаны текущие скорости скачивания и отдачи, а также суммарно переданные данные за сессию.</p></div>
-            <div class="card"><h3>IP, пинг и маршрут</h3><p>Краткая строка показывает IP выхода, если он получен, последнее измеренное значение задержки выбранного сервера и применённый режим маршрутизации. Пинг не обновляется непрерывно.</p></div>
+            <div class="card"><h3>Скорость и трафик</h3><p>В Windows показаны текущие скорости скачивания и отдачи и суммарно переданные данные за сессию. На Android этих счётчиков нет: система не отдаёт статистику VPN-интерфейса.</p></div>
+            <div class="card"><h3>IP, пинг и маршрут</h3><p>Краткая строка показывает последнее измеренное значение задержки выбранного сервера и применённый режим маршрутизации; пинг не обновляется непрерывно. IP выхода виден только в Windows — на Android его знает лишь служба Windows, поэтому строки нет.</p></div>
           </div>
           <h3>Как выбрать сервер</h3>
           <p>Список серверов выбранной подписки расположен ниже блока подключения. Нажатие на сервер выбирает его, но само по себе не подключает VPN. Если VPN уже подключён, приложение попросит подтвердить переключение.</p>
@@ -259,6 +267,7 @@
             <li><strong>Обновить:</strong> кнопка обновляет одну конкретную подписку; остальные не переключаются.</li>
             <li><strong>Переименовать:</strong> нажмите значок карандаша у названия. Новое имя хранится только на этом устройстве.</li>
             <li><strong>Трафик и срок:</strong> если провайдер передаёт эти данные, карточка показывает использованный объём и дату окончания подписки.</li>
+            <li><strong>HWID:</strong> если панель провайдера ограничивает число устройств, на карточке появляется отметка HWID, а идентификатор устройства показан в «О приложении». Когда лимит исчерпан, панель не выдаёт серверы — приложение покажет «Превышен лимит устройств» с подсказкой удалить старое устройство в личном кабинете.</li>
             <li><strong>Кабинет:</strong> кнопка ведёт в личный кабинет провайдера, если адрес кабинета включён в данные подписки.</li>
             <li><strong>Удалить:</strong> значок корзины удаляет подписку с устройства.</li>
           </ul>
@@ -270,36 +279,37 @@
           <h2>Куда направлять трафик</h2>
           <p class="lead">Откройте «Настройки» и найдите карточку «Как работает интернет». Выберите один из трёх режимов.</p>
           <div class="mode"><strong>Умный режим</strong><span>В TUN сайты России и локальная сеть идут напрямую, остальное — через VPN. В режиме системного прокси сайты РФ идут напрямую, остальные — через прокси. Подходит для обычного использования.</span></div>
-          <div class="mode"><strong>Весь трафик через VPN</strong><span>В режиме TUN трафик компьютера направляется через VPN, кроме локальных/частных сетей и заданных исключений. При выборе системного прокси название режима меняется на «Трафик через прокси»: прокси используют приложения, учитывающие системные настройки; приложения, которые игнорируют системный прокси, через него не пойдут.</span></div>
-          <div class="mode"><strong>Только выбранное</strong><span>Через VPN идут только правила из списка «Через VPN»; остальной трафик идёт напрямую. В этом режиме можно также включить блокировку рекламных доменов и трекеров.</span></div>
+          <div class="mode"><strong>Весь трафик через VPN</strong><span>В режиме TUN весь трафик устройства направляется через VPN, кроме локальных/частных сетей и заданных исключений; на Android здесь же выбираются приложения-исключения. При выборе системного прокси (только Windows) название режима меняется на «Трафик через прокси»: прокси используют приложения, учитывающие системные настройки; приложения, которые игнорируют системный прокси, через него не пойдут.</span></div>
+          <div class="mode"><strong>Только выбранное</strong><span>В Windows через VPN идут только правила из списка «Через VPN», остальной трафик — напрямую. На Android этот режим выбирает приложения: туннель работает только для отмеченных приложений. Блокировку рекламных доменов и трекеров можно включить в этом режиме, а на Android — в любом.</span></div>
           <h3>Списки правил</h3>
-          <p>Доступные списки зависят от режима: в «Умном режиме» ручной редактор скрыт; в «Весь трафик через VPN» можно задавать исключения «Напрямую» и «Блокировать»; в «Только выбранное» доступны «Через VPN» и «Блок». Добавляйте сайт или домен вручную либо выберите готовый сервис (например, Telegram, YouTube, Discord или GitHub). В режиме TUN можно также добавить приложение Windows по имени или пути к файлу.</p>
+          <p>Доступные списки зависят от режима: в «Умном режиме» ручной редактор скрыт; в «Весь трафик через VPN» можно задавать исключения «Напрямую» и «Блокировать»; в «Только выбранное» доступны «Через VPN» и «Блок». Добавляйте сайт или домен вручную либо выберите готовый сервис (например, Telegram, YouTube, Discord или GitHub). В режиме TUN в Windows можно также добавить приложение по имени или пути к файлу; на Android приложения выбираются из установленных, и изменения списка применяются кнопкой «Применить».</p>
           <p>Если вы меняете режим или правила во время активного подключения, появится состояние «Есть изменения». Нажмите <strong>«Применить»</strong>, чтобы применить их к подключению, или «Отмена», чтобы вернуть последний применённый режим и списки. Когда VPN отключён, выбранные настройки используются при следующем подключении. В редакторе правил также доступны импорт и экспорт.</p>
           <div class="callout"><strong>Термины:</strong> <code>geosite</code> — набор доменов для сервиса или категории, его правила вводятся как доменные; <code>geoip</code> — набор IP-адресов и диапазонов, его правила вводятся как IP. Готовый пресет сервиса может включать проверенные записи одного или обоих типов.</div>
           <div class="callout warn">Если подписка содержит готовую JSON-конфигурацию, маршрутизацию задаёт провайдер: режимы и ручные списки Ser-Net для неё не применяются.</div>
           <h3>Реклама и обход DPI</h3>
-          <p><strong>Реклама и трекеры</strong> включает блокировку известной категории рекламных доменов в режиме «Только выбранное»; это не универсальный блокировщик рекламы и не отдельный фильтр для других режимов. <strong>Обход DPI → Фрагментация TLS</strong> может помочь при некоторых блокировках TLS/SNI. Фрагментация применяется только для поддерживаемых профилей TLS/REALITY и не гарантирует обход блокировки. Если VPN подключён, изменение настройки перезапускает подключение с новым значением. При использовании готовой JSON-конфигурации подписки параметры Ser-Net могут не применяться.</p>
+          <p><strong>Реклама и трекеры</strong> включает блокировку известной категории рекламных доменов в режиме «Только выбранное» (на Android — в любом режиме, потому что приложения фильтрует системный <code>VpnService</code>); это не универсальный блокировщик рекламы и не отдельный фильтр для остальных режимов Windows. <strong>Обход DPI → Фрагментация TLS</strong> может помочь при некоторых блокировках TLS/SNI. Фрагментация применяется только для поддерживаемых профилей TLS/REALITY и не гарантирует обход блокировки. Если VPN подключён, изменение настройки перезапускает подключение с новым значением. При использовании готовой JSON-конфигурации подписки параметры Ser-Net могут не применяться.</p>
         </section>
 
         <section id="settings">
           <div class="eyebrow">05 / Настройки</div>
           <h2>Что находится в настройках</h2>
           <dl class="settings-list">
-            <dt>Режим подключения</dt><dd>Системный прокси или TUN. Выбранный режим применяется при следующем подключении.</dd>
-            <dt>Служба Ser-Net</dt><dd>В режиме TUN показывает состояние службы и позволяет установить, обновить или переустановить её.</dd>
-            <dt>Автозапуск и защита</dt><dd>«Запускать при входе в Windows» запускает приложение при входе в систему. «Защита трафика при запуске» действует при следующем старте Ser-Net: если VPN ещё не подключён и есть поддерживаемые серверы, приложение проверяет их и пытается подключиться к ответившему узлу с наименьшей задержкой. Уже работающий туннель эта настройка не переключает.</dd>
+            <dt>Режим подключения</dt><dd>Только Windows: системный прокси или TUN, выбранный режим применяется при следующем подключении. На Android выбора нет — приложение всегда поднимает системный VPN-туннель.</dd>
+            <dt>Служба Ser-Net</dt><dd>Только Windows: в режиме TUN показывает состояние службы и позволяет установить, обновить или переустановить её. На Android отдельной службы нет.</dd>
+            <dt>Автозапуск и защита</dt><dd>Только Windows. «Запускать при входе в Windows» запускает приложение при входе в систему. «Защита трафика при запуске» действует при следующем старте Ser-Net: если VPN ещё не подключён и есть поддерживаемые серверы, приложение проверяет их и пытается подключиться к ответившему узлу с наименьшей задержкой. Уже работающий туннель эта настройка не переключает.</dd>
             <dt>Оформление</dt><dd>Светлая, тёмная тема или тема системы.</dd>
-            <dt>Логи</dt><dd>Журналы ядра и службы. Их можно развернуть и скопировать, например, чтобы отправить в поддержку.</dd>
+            <dt>Логи</dt><dd>Журналы ядра и службы (на Android — журнал подключения и Xray-core). Их можно развернуть и скопировать, например, чтобы отправить в поддержку.</dd>
             <dt>Поддержка</dt><dd>Ссылка на Telegram поддержки: <a href="https://t.me/secureNet_Support_new" target="_blank" rel="noopener noreferrer">@secureNet_Support_new</a>.</dd>
-            <dt>Команды Ser-Net</dt><dd>Справочник ссылок <code>sernet://</code> для ярлыков и других приложений; нажмите значок копирования рядом с нужной командой.</dd>
-            <dt>О приложении</dt><dd>Версия Ser-Net, версия ядра и состояние службы; здесь же можно вручную проверить обновления.</dd>
+            <dt>Схемы URL-адресов</dt><dd>Только Windows: справочник ссылок <code>sernet://</code> для ярлыков и других приложений; нажмите значок копирования рядом с нужной командой. На Android этого раздела и обработчика ссылок нет.</dd>
+            <dt>О приложении</dt><dd>Версия Ser-Net, версия ядра, HWID и состояние службы (в Windows). В Windows здесь же можно вручную проверить обновления; на Android проверки обновлений нет — новый APK скачивают из релизов.</dd>
           </dl>
         </section>
 
         <section id="commands">
           <div class="eyebrow">06 / Быстрые ссылки</div>
           <h2>Команды <code>sernet://</code></h2>
-          <p class="lead">Команды позволяют управлять приложением из ярлыка или другого приложения. Нажмите «Копировать» рядом с командой, чтобы забрать её шаблон; части вроде <code>{ссылка}</code> нужно заменить своими данными. Те же команды есть в настройках → «Команды Ser-Net».</p>
+          <p class="lead">Команды позволяют управлять приложением из ярлыка или другого приложения. Нажмите «Копировать» рядом с командой, чтобы забрать её шаблон; части вроде <code>{ссылка}</code> нужно заменить своими данными. Те же команды есть в настройках → «Схемы URL-адресов».</p>
+          <div class="callout warn">Команды <code>sernet://</code> работают только в Windows-версии: в Android-приложении нет ни обработчика ссылок, ни раздела «Схемы URL-адресов».</div>
           <div class="command"><code>sernet://connect</code><span>Подключиться к выбранному серверу; если сервер не выбран — запустить подбор быстрого сервера с подтверждением. Если VPN уже подключён, команда не переключает его.</span></div>
           <div class="command"><code>sernet://open</code><span>Показать окно и, если VPN не подключён и сейчас не выполняется другая операция, подключиться к выбранному серверу либо запустить подбор быстрого.</span></div>
           <div class="command"><code>sernet://disconnect</code><span>Отключить подключённый или подключающийся VPN; если он уже отключён, ничего не меняет.</span></div>
@@ -315,12 +325,48 @@
           <div class="command"><code>sernet://routing/add/{base64}</code><span>Импортировать правила из base64url. JSON может содержать массивы proxy/direct/block; обычный список строк добавляется в список «Через VPN». В умном режиме ручные правила не применяются; при активном VPN новые правила нужно применить в настройках.</span></div>
         </section>
 
+        <section id="android">
+          <div class="eyebrow">07 / Android</div>
+          <h2>Ser-Net на Android</h2>
+          <p class="lead">Android-версия — отдельное приложение на том же ядре Xray-core. Вместо системного прокси и службы Windows она поднимает системный VPN-туннель Android.</p>
+          <h3>Что потребуется</h3>
+          <ul>
+            <li>Android 7.0 или новее.</li>
+            <li>Ссылка на сервер или подписка совместимого провайдера.</li>
+            <li>Разрешение Android на создание VPN-подключения — система спросит его при первом подключении.</li>
+          </ul>
+          <h3>Какой APK скачать</h3>
+          <p>В <a href="https://github.com/bgkv44/Ser-Net-android/releases">релизах Android</a> публикуются сборки под четыре архитектуры. Если не знаете архитектуру устройства, берите <code>arm64-v8a</code> — она подходит большинству современных телефонов и планшетов.</p>
+          <ul>
+            <li><code>arm64-v8a</code> — современные 64-битные устройства;</li>
+            <li><code>armeabi-v7a</code> — старые 32-битные ARM-устройства;</li>
+            <li><code>x86_64</code> и <code>x86</code> — эмуляторы и устройства на x86.</li>
+          </ul>
+          <p>APK подписаны одним ключом: новая сборка ставится поверх предыдущей, подписки и настройки сохраняются. Проверки обновлений в приложении нет — новую версию скачивают APK-файлом из релизов.</p>
+          <h3>Первое подключение</h3>
+          <ol class="steps">
+            <li>Установите APK: разрешите установку из этого источника, если Android её попросит.</li>
+            <li>На стартовом экране «Серверов пока нет» вставьте ссылку подписки, нажмите «Вставить» для вставки из буфера обмена или «QR-код», чтобы считать ссылку камерой, и подтвердите кнопкой «Добавить».</li>
+            <li>Выберите сервер в списке и нажмите кнопку подключения. Android покажет запрос на создание VPN-подключения — разрешите его.</li>
+            <li>Управляйте подключением из уведомления Ser-Net (пауза, возобновление, отключение) или плиткой в шторке быстрых настроек.</li>
+          </ol>
+          <h3>Отличия от Windows</h3>
+          <div class="mode"><strong>Туннель</strong><span>Всегда системный VPN-туннель Android. Системного прокси и отдельной службы Ser-Net нет, права администратора не нужны.</span></div>
+          <div class="mode"><strong>Маршрутизация</strong><span>«Весь трафик через VPN» исключает выбранные приложения, «Только выбранное» пускает через VPN только отмеченные приложения. Списки приложений применяются кнопкой «Применить».</span></div>
+          <div class="mode"><strong>Экран «Подключение»</strong><span>Нет строки IP выхода и счётчиков скорости: система не отдаёт статистику VPN-интерфейса.</span></div>
+          <div class="mode"><strong>Команды и автозапуск</strong><span>Ссылок <code>sernet://</code>, автозапуска при входе в систему и проверки обновлений в Android-версии нет.</span></div>
+          <div class="callout">Прошивки MIUI и подобные могут останавливать VPN в фоне: разрешите приложению работу без ограничений, иначе туннель будет отключаться.</div>
+        </section>
+
         <section id="help">
-          <div class="eyebrow">07 / Поддержка</div>
+          <div class="eyebrow">08 / Поддержка</div>
           <h2>Если что-то не работает</h2>
           <ul>
             <li><strong>Серверы не появились:</strong> проверьте ссылку подписки и нажмите «Обновить». Если загрузка завершилась ошибкой, старый список серверов сохраняется.</li>
-            <li><strong>Не подключается:</strong> попробуйте другой сервер и проверьте режим подключения. Для TUN убедитесь, что служба Ser-Net установлена.</li>
+            <li><strong>«Превышен лимит устройств»:</strong> панель провайдера ограничила число устройств по HWID. Удалите старое устройство в личном кабинете или напишите провайдеру, затем обновите подписку; свой HWID можно посмотреть в «О приложении».</li>
+            <li><strong>Не подключается:</strong> попробуйте другой сервер и проверьте режим подключения. Для TUN в Windows убедитесь, что служба Ser-Net установлена; на Android — что разрешено создание VPN-подключения.</li>
+            <li><strong>Приложение не идёт через VPN на Android:</strong> проверьте режим и список приложений — в «Только выбранное» туннель работает лишь для отмеченных приложений.</li>
+            <li><strong>APK не устанавливается:</strong> скачайте сборку под архитектуру устройства; на современных телефонах это <code>arm64-v8a</code>.</li>
             <li><strong>Сайт идёт не тем маршрутом:</strong> проверьте выбранный режим, нужный список правил и примените ожидающие изменения.</li>
             <li><strong>Нужна помощь:</strong> откройте «Настройки» → «Логи», скопируйте журнал и напишите в <a href="https://t.me/secureNet_Support_new" target="_blank" rel="noopener noreferrer">поддержку в Telegram</a>. Не отправляйте пароль или приватную ссылку подписки в публичные чаты.</li>
           </ul>
@@ -339,13 +385,16 @@
     (() => {
       const section = document.getElementById("releases");
       const list = document.getElementById("release-list");
+      const androidList = document.getElementById("android-release-list");
       const heroToggle = document.getElementById("release-toggle");
-      if (!section || !list || !heroToggle) return;
+      if (!section || !list || !androidList || !heroToggle) return;
 
       const toggles = [heroToggle, ...section.querySelectorAll("[data-releases-toggle]")];
       const openers = document.querySelectorAll("[data-open-releases]");
-      const apiUrl = "https://api.github.com/repos/bgkv44/Ser-Net/releases?per_page=10";
+      const windowsApi = "https://api.github.com/repos/bgkv44/Ser-Net/releases?per_page=10";
+      const androidApi = "https://api.github.com/repos/bgkv44/Ser-Net-android/releases?per_page=10";
       const releaseUrl = "https://github.com/bgkv44/Ser-Net/releases";
+      const androidReleaseUrl = "https://github.com/bgkv44/Ser-Net-android/releases";
       let releasesLoaded = false;
 
       const makeLink = (url, label, primary = false) => {
@@ -364,12 +413,12 @@
         }
       };
 
-      const showMessage = (text) => {
-        list.replaceChildren();
+      const showMessage = (target, text) => {
+        target.replaceChildren();
         const message = document.createElement("p");
         message.className = "release-status";
         message.textContent = text;
-        list.append(message);
+        target.append(message);
       };
 
       const formatSize = (bytes) => {
@@ -438,10 +487,67 @@
         return card;
       };
 
-      const loadReleases = () => {
-        if (releasesLoaded) return;
-        releasesLoaded = true;
-        fetch(apiUrl, { headers: { Accept: "application/vnd.github+json" } })
+      const abiLabel = (name) => {
+        if (/arm64-v8a/i.test(name)) return "arm64-v8a";
+        if (/armeabi-v7a/i.test(name)) return "armeabi-v7a";
+        if (/x86_64/i.test(name)) return "x86_64";
+        if (/x86/i.test(name)) return "x86";
+        return null;
+      };
+
+      const renderAndroidRelease = (release) => {
+        const card = document.createElement("article");
+        card.className = "release-card";
+
+        const heading = document.createElement("div");
+        heading.className = "release-heading";
+        const title = document.createElement("h3");
+        title.textContent = release.name || release.tag_name || "Релиз Ser-Net для Android";
+        heading.append(title);
+        if (release.prerelease) {
+          const badge = document.createElement("span");
+          badge.className = "release-badge";
+          badge.textContent = "Бета";
+          badge.title = "Предварительная версия";
+          heading.append(badge);
+        }
+        card.append(heading);
+
+        const tag = document.createElement("p");
+        tag.className = "release-date";
+        const published = release.published_at ? new Date(release.published_at) : null;
+        const publishedText = published && !Number.isNaN(published.getTime())
+          ? new Intl.DateTimeFormat("ru-RU", { dateStyle: "medium" }).format(published)
+          : null;
+        tag.textContent = [release.tag_name && release.tag_name !== title.textContent ? release.tag_name : null, publishedText]
+          .filter(Boolean).join(" · ") || "Дата публикации не указана";
+        card.append(tag);
+
+        const actions = document.createElement("div");
+        actions.className = "release-actions";
+        const apks = (release.assets || []).filter((asset) => /\.apk$/i.test(asset.name));
+        apks.forEach((asset) => {
+          const abi = abiLabel(asset.name) || "APK";
+          const link = makeLink(asset.browser_download_url, `APK · ${abi}`, abi === "arm64-v8a");
+          if (link) actions.append(link);
+        });
+        const page = makeLink(release.html_url, "Страница релиза ↗");
+        if (page) actions.append(page);
+        if (actions.childElementCount) card.append(actions);
+
+        if (apks.length) {
+          const file = document.createElement("p");
+          file.className = "release-file";
+          file.textContent = apks
+            .map((asset) => `${abiLabel(asset.name) || asset.name}${formatSize(asset.size) ? `: ${formatSize(asset.size)}` : ""}`)
+            .join(" · ");
+          card.append(file);
+        }
+        return card;
+      };
+
+      const loadOne = (api, target, render, fallbackUrl) => {
+        fetch(api, { headers: { Accept: "application/vnd.github+json" } })
           .then((response) => {
             if (!response.ok) throw new Error(`GitHub API: ${response.status}`);
             return response.json();
@@ -449,17 +555,24 @@
           .then((releases) => {
             const published = Array.isArray(releases) ? releases.filter((release) => !release.draft) : [];
             if (published.length === 0) {
-              showMessage("Опубликованных релизов пока нет.");
+              showMessage(target, "Опубликованных релизов пока нет.");
               return;
             }
-            list.replaceChildren(...published.slice(0, 5).map(renderRelease));
+            target.replaceChildren(...published.slice(0, 3).map(render));
           })
           .catch(() => {
-            showMessage("Не удалось загрузить список сейчас.");
-            const link = makeLink(releaseUrl, "Открыть релизы на GitHub ↗", true);
-            if (link) list.append(link);
+            showMessage(target, "Не удалось загрузить список сейчас.");
+            const link = makeLink(fallbackUrl, "Открыть релизы на GitHub ↗", true);
+            if (link) target.append(link);
           })
-          .finally(() => list.setAttribute("aria-busy", "false"));
+          .finally(() => target.setAttribute("aria-busy", "false"));
+      };
+
+      const loadReleases = () => {
+        if (releasesLoaded) return;
+        releasesLoaded = true;
+        loadOne(windowsApi, list, renderRelease, releaseUrl);
+        loadOne(androidApi, androidList, renderAndroidRelease, androidReleaseUrl);
       };
 
       const setOpen = (open, scroll = false) => {

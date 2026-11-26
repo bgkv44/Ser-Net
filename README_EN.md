@@ -40,8 +40,8 @@ Both platforms share the same core and the same set of supported protocols. They
 
 | Platform | Version | Release files |
 |---|---|---|
-| **Windows 10 and 11 x64** | `1.0.0-beta.6` | `.exe` installer and portable `.zip` |
-| **Android 7.0 and newer** | `1.0.0-beta.1.1` (versionCode `1000004`) | `.apk` for ARM and x86 |
+| **Windows 10 and 11 x64** | `1.0.0-beta.8.1` | `.exe` installer and portable `.zip` |
+| **Android 7.0 and newer** | `1.0.0-beta.1.6` (versionCode `1000009`) | `.apk` for ARM and x86 |
 
 Platform versions are independent: updating Android does not change the Windows version, and vice versa. Current builds are marked **beta**: test versions that may change between releases.
 
@@ -133,7 +133,7 @@ On Windows, changes made during an active connection are marked as pending and a
 
 The Android app is a separate build on the same Xray-core, using a system VPN tunnel instead of the Windows proxy and service.
 
-- **Version:** `1.0.0-beta.1.1`, versionCode `1000004`.
+- **Version:** `1.0.0-beta.1.6`, versionCode `1000009`.
 - **Requirements:** Android 7.0 or newer, a provider link or subscription, and permission to create a VPN connection.
 - **Included:** subscriptions by link, clipboard and QR code; server latency checks; per-app routing; notification with pause and disconnect; quick settings tile; connection and core logs; ad-domain blocking; light and dark themes.
 - **Not included:** system proxy, Ser-Net service, launch at boot and `sernet://` commands — those are Windows-only.
@@ -144,10 +144,10 @@ Four Android builds are published. Pick the one for your device architecture; if
 
 | File | For |
 |---|---|
-| `Ser-Net_1.0.0-beta.1.1_arm64-v8a.apk` | modern 64-bit phones and tablets |
-| `Ser-Net_1.0.0-beta.1.1_armeabi-v7a.apk` | older 32-bit ARM devices |
-| `Ser-Net_1.0.0-beta.1.1_x86_64.apk` | 64-bit emulators and x86 devices |
-| `Ser-Net_1.0.0-beta.1.1_x86.apk` | 32-bit emulators and x86 devices |
+| `Ser-Net_1.0.0-beta.1.6_arm64-v8a.apk` | modern 64-bit phones and tablets |
+| `Ser-Net_1.0.0-beta.1.6_armeabi-v7a.apk` | older 32-bit ARM devices |
+| `Ser-Net_1.0.0-beta.1.6_x86_64.apk` | 64-bit emulators and x86 devices |
+| `Ser-Net_1.0.0-beta.1.6_x86.apk` | 32-bit emulators and x86 devices |
 
 All APKs are signed with the same key, so a new build installs over the previous one without removing the app or losing subscriptions.
 
@@ -178,7 +178,7 @@ All APKs are signed with the same key, so a new build installs over the previous
 
 **Android**
 
-1. Open the releases page and pick the Android release `1.0.0-beta.1.1`.
+1. Open the releases page and pick the Android release `1.0.0-beta.1.6`.
 2. Download the APK for your device architecture (see the table above) and open the file.
 3. Allow installation from this source if Android asks, then confirm the installation.
 4. Launch Ser-Net and allow creating a VPN connection on the first connect.
