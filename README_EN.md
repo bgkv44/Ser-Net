@@ -73,7 +73,7 @@ Platform versions are independent: updating Android does not change the Windows 
 | **Windows: tray and automation** | Tray menu with country flags, launch at Windows sign-in, auto-connect to the fastest server at startup, and `sernet://` links. |
 | **Android: per-app routing** | Send everything through the VPN except selected apps, or only the apps you tick. |
 | **Android: quick controls** | Persistent notification with pause, resume and disconnect, plus a Ser-Net quick settings tile. |
-| **Android: adding subscriptions** | Link input, clipboard paste and QR-code import. |
+| **Android: adding subscriptions** | Link input, clipboard paste and QR-code import: a subscription or a single server from another VPN app. |
 
 ## Supported protocols
 
