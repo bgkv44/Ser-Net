@@ -1,0 +1,12 @@
+name: docs-sync
+on:
+  push:
+    branches: [info]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
