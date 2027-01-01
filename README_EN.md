@@ -6,18 +6,19 @@
 
 <h1>Ser-Net</h1>
 
-<p><b>A VPN client built on Xray-core for Windows and Android: subscriptions, smart routing and <code>sernet://</code> links.</b></p>
+<p><b>A Windows x64 VPN client built on Xray-core: subscriptions, smart routing and <code>sernet://</code> links.</b></p>
 
 <p>
   <a href="https://github.com/bgkv44/Ser-Net/releases"><img alt="Release" src="https://img.shields.io/github/v/release/bgkv44/Ser-Net?include_prereleases&amp;label=release&amp;color=7ee0ad"></a>
   <a href="https://github.com/bgkv44/Ser-Net/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/bgkv44/Ser-Net/total?label=downloads&amp;color=82b8ff"></a>
-  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20x64%20%C2%B7%20Android%207%2B-0078D6">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20x64-0078D6?logo=windows&amp;logoColor=white">
   <img alt="Core" src="https://img.shields.io/badge/core-Xray--core-6f42c1">
   <img alt="Status" src="https://img.shields.io/badge/status-beta-ffd27d">
 </p>
 
 <p>
   <a href="https://github.com/bgkv44/Ser-Net/releases">Download</a> ·
+  <a href="https://github.com/bgkv44/Ser-Net-android">Android</a> ·
   <a href="https://bgkv44.github.io/Ser-Net/">User guide</a> ·
   <a href="https://t.me/secureNet_Support_new">Support</a> ·
   <a href="README.md">Русский</a>
@@ -25,25 +26,23 @@
 
 </div>
 
-**Contents:** [About](#about) · [Versions](#versions-and-platforms) · [Screenshots](#screenshots) · [Features](#features) · [Protocols](#supported-protocols) · [Modes](#connection-modes) · [Routing](#routing) · [Android](#android) · [Install](#installation) · [First connection](#first-connection) · [Commands](#sernet-commands) · [Settings](#settings) · [Troubleshooting](#troubleshooting) · [Support](#support)
+**Contents:** [About](#about) · [Android](#android-version) · [Screenshots](#screenshots) · [Features](#features) · [Protocols](#supported-protocols) · [Modes](#connection-modes) · [Routing](#routing) · [Install](#installation) · [First connection](#first-connection) · [Commands](#sernet-commands) · [Settings](#settings) · [Troubleshooting](#troubleshooting) · [Support](#support)
 
 ## About
 
-Ser-Net is a VPN client built on [Xray-core](https://github.com/XTLS/Xray-core) for Windows and Android. It reads servers from a standard provider subscription link and lets you choose one of three modes: keep Russian sites direct, route all traffic through the VPN, or tunnel only the sites and applications you pick.
-
-Both platforms share the same core and the same set of supported protocols. They are released separately, with their own version numbers and files.
+Ser-Net is a Windows desktop VPN client built on [Xray-core](https://github.com/XTLS/Xray-core). It reads servers from a standard provider subscription link or a single server link and lets you choose one of three modes: keep Russian sites direct, route all traffic through the VPN, or tunnel only the sites and applications you pick.
 
 > [!NOTE]
 > Ser-Net does not provide VPN servers, subscriptions or infrastructure access. You need your own compatible link or subscription from a provider.
 
-## Versions and platforms
+## Android version
 
-| Platform | Version | Release files |
-|---|---|---|
-| **Windows 10 and 11 x64** | `1.0.0-beta.8.1` | `.exe` installer and portable `.zip` |
-| **Android 7.0 and newer** | `1.0.0-beta.1.6` (versionCode `1000009`) | `.apk` for ARM and x86 |
+Ser-Net is also available for Android: a tunnel through the system `VpnService`, per-app selection, a quick settings tile and the same subscriptions as on the desktop. It supports the same protocols, including Hysteria2 (enabled in `1.0.0-beta.1.6.1`; older APKs, including `1.0.0-beta.1.6`, do not have it).
 
-Platform versions are independent: updating Android does not change the Windows version, and vice versa. Current builds are marked **beta**: test versions that may change between releases.
+- Repository and description: [bgkv44/Ser-Net-android](https://github.com/bgkv44/Ser-Net-android)
+- Download APK: [releases page](https://github.com/bgkv44/Ser-Net-android/releases) — builds for `arm64-v8a`, `armeabi-v7a`, `x86` and `x86_64`.
+
+The Android version is built separately from Windows and follows its own version line: it has its own app and its own versionCode.
 
 ## Screenshots
 
@@ -63,21 +62,16 @@ Platform versions are independent: updating Android does not change the Windows 
 
 | Feature | Details |
 |---|---|
-| **Subscriptions** | Several links at once, the active subscription's servers on the main screen, and per-card refresh without switching the others. |
+| **Subscriptions** | Several links at once, single server links (`vless://`, `vmess://`, `trojan://`, `ss://`, `hy2://`, `hysteria2://`), the active subscription's servers on the main screen, and per-card refresh without switching the others. |
 | **Subscription data** | Traffic used, expiry date, HWID status and a provider dashboard button when the subscription exposes them. |
-| **Server selection** | Search by name or country, TCP latency checks, an available-only filter, and fastest-server picking with confirmation. |
+| **Server selection** | Search by name or country, latency checks (Ser-Net by default — a real HTTP request through the server; also GET/HEAD, TCP, ICMP), an available-only filter, and fastest-server picking with confirmation. |
 | **Routing** | Three modes, ready-made service presets, custom domains and IPs, list import and export. |
-| **DPI evasion** | TLS fragmentation for TLS/REALITY profiles when connections are blocked by SNI. |
+| **Tunnel modes** | System proxy without administrator rights, or TUN through the Ser-Net service for system-wide traffic. |
+| **DPI evasion** | TLS fragmentation for TLS/REALITY profiles over TCP when connections are blocked by SNI; not applied to Hysteria2 (QUIC/UDP). |
+| **Automation** | Launch at Windows sign-in, auto-connect to the fastest server at startup, and `sernet://` links for shortcuts. |
 | **Diagnostics** | Core and service logs, core version, service state and update checks inside the app. |
-| **Windows: tunnel modes** | System proxy without administrator rights, or TUN through the Ser-Net service for system-wide traffic. |
-| **Windows: tray and automation** | Tray menu with country flags, launch at Windows sign-in, auto-connect to the fastest server at startup, and `sernet://` links. |
-| **Android: per-app routing** | Send everything through the VPN except selected apps, or only the apps you tick. |
-| **Android: quick controls** | Persistent notification with pause, resume and disconnect, plus a Ser-Net quick settings tile. |
-| **Android: adding subscriptions** | Link input, clipboard paste and QR-code import: a subscription or a single server from another VPN app. |
 
 ## Supported protocols
-
-Protocols are the same on Windows and Android.
 
 | Protocol | Support |
 |---|---|
@@ -85,33 +79,26 @@ Protocols are the same on Windows and Android.
 | VMess | ✅ |
 | Trojan | ✅ |
 | Shadowsocks | ✅ |
+| Hysteria2 | ✅ Windows and Android |
 
-Hysteria2 is not supported: Xray-core does not work with it. If a subscription contains such a node, it cannot connect — the rest of the list keeps working.
+Hysteria2 (`hy2://`, `hysteria2://`, JSON subscriptions) runs through the built-in Xray-core outbound (`protocol: "hysteria"`, version 2) on Windows and in the Android version (in APKs from `1.0.0-beta.1.6.1`; older APKs do not have it): TLS, `salamander`/`gecko` obfs, port hopping (`mport`/multi-port, `hop-interval`), `pinSHA256` and `ech`. UDP must reach the server. `insecure=1` without `pinSHA256` is not supported (Xray cannot turn TLS verification off), and the ping tooltip shows this reason. Hysteria2 latency checks always use an HTTP request through the server (`Ser-Net`/`GET`/`HEAD`); TCP and ICMP are not used for it.
+
+A connection is reported as ready only after Xray starts, the TUN adapter (or the local proxy in system proxy mode) comes up, and an end-to-end check through the selected server passes: HTTPS GET `https://www.gstatic.com/generate_204` with certificate verification, expecting HTTP 204. In TUN mode the check goes directly through the adapter; in system proxy mode it goes through the local HTTP proxy `127.0.0.1:10809`. Errors are classified as «Локация недоступна», «Не удалось запустить туннель», «Нет доступа к интернету через выбранную локацию», «Не удалось проверить соединение», or «Соединение потеряно». The external IP is requested separately in the background for display only.
 
 ## Supported transports
 
-TCP · WebSocket (WS) · gRPC · XHTTP · HTTP
+TCP (raw) · WebSocket (WS) · gRPC · XHTTP (including splithttp) · HTTPUpgrade · mKCP
 
-The availability of a specific transport depends on the server configuration and its compatibility with Xray-core.
+Security: TLS, REALITY or none (Hysteria2 uses TLS 1.3/QUIC). The legacy `http` transport is migrated to XHTTP; `allowInsecure` was removed in Xray 26.11.9 and is not generated. Availability of a specific combination depends on the server configuration.
 
 ## Connection modes
 
-**Windows**
-
 | Mode | Behaviour |
 |---|---|
-| **System proxy** | Sets a local proxy in Windows settings. Works without administrator rights; apps that honour system proxy settings use it. |
+| **System proxy** | Sets a local proxy in Windows settings. Works without administrator rights; apps that honour system proxy settings use it. Local ports: SOCKS5 `127.0.0.1:10808`, HTTP `127.0.0.1:10809`. |
 | **TUN** | Brings up a virtual network interface and routes traffic for the whole system. Requires the installed Ser-Net service and a UAC confirmation during installation. |
 
-**Android**
-
-| Mode | Behaviour |
-|---|---|
-| **Android VPN connection** | Runs through the system VPN service (VpnService) and sends device traffic into the tunnel. On the first connection Android asks you to allow creating a VPN connection. There is no system proxy on Android. |
-
 ## Routing
-
-**Windows**
 
 | Mode | Behaviour |
 |---|---|
@@ -119,123 +106,66 @@ The availability of a specific transport depends on the server configuration and
 | **All traffic through VPN** | Everything is tunnelled except local networks and your exceptions. In system proxy mode it is labelled “Traffic through proxy”. |
 | **Selected only** | Only rules in the “Through VPN” list are tunnelled; everything else stays direct. Ad-domain blocking works in this mode. |
 
-**Android**
-
-| Mode | Behaviour |
-|---|---|
-| **Smart** | Russian resources and the local network stay direct; the rest goes through the VPN. |
-| **All traffic through VPN** | Everything is tunnelled; individual apps can be excluded. |
-| **Selected only** | Only the ticked apps use the VPN, everything else stays direct. |
-
-On Windows, changes made during an active connection are marked as pending and applied with the **Apply** button. If a subscription ships a ready-made JSON config, routing is controlled by the provider.
-
-## Android
-
-The Android app is a separate build on the same Xray-core: a system VPN tunnel instead of the Windows proxy and service.
-
-There is no system proxy, Ser-Net service, launch at boot or `sernet://` commands on Android — those are Windows-only. The version is in the table above.
-
-### Which APK to download
-
-Four Android builds are published. Pick the one for your device architecture; if you are unsure, take `arm64-v8a`, which covers most modern phones.
-
-| File | For |
-|---|---|
-| `Ser-Net_1.0.0-beta.1.6_arm64-v8a.apk` | modern 64-bit phones and tablets |
-| `Ser-Net_1.0.0-beta.1.6_armeabi-v7a.apk` | older 32-bit ARM devices |
-| `Ser-Net_1.0.0-beta.1.6_x86_64.apk` | 64-bit emulators and x86 devices |
-| `Ser-Net_1.0.0-beta.1.6_x86.apk` | 32-bit emulators and x86 devices |
-
-All APKs are signed with the same key, so a new build installs over the previous one without removing the app or losing subscriptions.
+On an active connection, changes are marked as pending and applied with the **Apply** button. A JSON array of configs is split into servers, and Ser-Net routing settings control them. If a subscription ships a single ready-made JSON config without a server list, it is used as-is with the provider's routing.
 
 ## Requirements
-
-**Windows**
 
 - Windows 10 or 11, 64-bit.
 - A compatible Xray-core configuration.
 - Your own connection link or subscription.
 - For TUN: the Ser-Net service (installed from the app, requires a UAC confirmation).
 
-**Android**
-
-- Android 7.0 or newer.
-- Your own connection link or subscription.
-- Permission to create a VPN connection.
-
 ## Installation
 
-**Windows**
-
-1. Open the [releases page](https://github.com/bgkv44/Ser-Net/releases) and pick the Windows release.
+1. Open the [releases page](https://github.com/bgkv44/Ser-Net/releases).
 2. Pick a file:
    - **Installer** `Ser-Net_..._x64-setup.exe` — regular system installation;
-   - **Portable** `SerNet_...-windows-x64-portable.zip` — unpack anywhere and run without installing.
+   - **Portable** `SerNet-...-windows-x64-portable.zip` — unpack anywhere and run without installing.
 3. Launch Ser-Net.
 
-**Android**
-
-1. Open the releases page and pick the Android release `1.0.0-beta.1.6`.
-2. Download the APK for your device architecture (see the table above) and open the file.
-3. Allow installation from this source if Android asks, then confirm the installation.
-4. Launch Ser-Net and allow creating a VPN connection on the first connect.
+Current builds are marked **beta**: test versions that may change between releases.
 
 ## First connection
 
-**Windows**
-
 1. Open **Subscriptions** in the bottom navigation.
-2. Click **Add subscription**, paste the link and press **Load**. Pasting straight from the clipboard works too.
-3. With several subscriptions, press **Select** on the one you need; its servers appear on the main screen.
-4. On the **Connection** screen pick a server and press the round power button. Or press **Connect to fastest server**: the app checks the nodes and asks you to confirm.
-5. Adjust the connection and routing modes in settings if needed.
-
-**Android**
-
-1. On the start screen paste a subscription link or scan a QR code, then load the server list.
-2. Pick a server and press the connect button; Android shows the VPN connection request.
-3. Control the connection from the notification or the Ser-Net quick settings tile.
+2. Click **Add subscription**, paste the link and press **Load**. Pasting straight from the clipboard works too. The same field accepts a single server link (`hy2://`, `hysteria2://`, `vless://`, `vmess://`, `trojan://`, `ss://`): the server is added to the list at once, without a subscription. Loading and refreshing a subscription also works while the VPN is connected; a new subscription does not switch the active one.
+3. With several subscriptions, press **Select** on the one you need; its servers appear on the main screen. While the VPN is connected, the app asks you to confirm disconnecting and switching with the “Disable protection” button.
+4. On the **Connection** screen pick a server and press the round power button. Or press **Connect to fastest server**: the app checks the nodes, picks the one with the lowest latency and asks you to confirm.
+5. Adjust the connection mode (“Connection”) and routing mode (“Route”) in settings if needed.
 
 ## `sernet://` commands
 
-Commands work in the Windows version only: they control the app from a shortcut, script or another application. Replace placeholders in braces with your own values.
+Commands control the app from a shortcut, script or another application. Replace placeholders in braces with your own values.
 
 | Command | Action |
 |---|---|
-| `sernet://connect` | Connect to the selected server, or start fastest-server picking when none is selected. |
-| `sernet://open` | Show the window and connect if the VPN is not running. |
-| `sernet://disconnect` | Disconnect the VPN. |
+| `sernet://connect` | Connect to the selected server, or start fastest-server picking when none is selected. If the VPN is already connected, the command does not switch it. |
+| `sernet://open` | Show the window and connect if the VPN is not running and no other operation is in progress. |
+| `sernet://disconnect` | Disconnect the VPN (including a connection attempt in progress). |
 | `sernet://toggle` | Turn the VPN on if it is off, and vice versa. |
-| `sernet://best` | Check servers and pick the fastest one. |
-| `sernet://refresh` | Refresh the active subscription. |
-| `sernet://add/{url}` | Add a subscription from a URL-encoded link. |
-| `sernet://server/{name-or-country-code}` | Select a server by country code or part of its name. |
+| `sernet://best` | Check servers and pick the fastest one; a new connection or a notably faster server needs confirmation. |
+| `sernet://refresh` | Refresh the active subscription (also works while the VPN is connected). |
+| `sernet://add/{url}` | Add an http/https subscription from a URL-encoded link; while connected, the new subscription does not switch the active one. |
+| `sernet://server/{name-or-country-code}` | Select a supported server by exact country code or part of its name. |
 | `sernet://routing/off` | Return to Smart mode; manual rules are kept. |
 | `sernet://routing/mode/smart` | Enable Smart mode. |
 | `sernet://routing/mode/global` | Enable All traffic through VPN. |
 | `sernet://routing/mode/selective` | Enable Selected only. |
 | `sernet://routing/add/{base64}` | Import rules from base64url: JSON arrays `proxy`/`direct`/`block`, or a plain list. |
 
-The in-app reference with copy buttons lives under **Settings → “URL schemes”**.
+While the VPN is connected, routing changes made by commands take effect after pressing **Apply** in the routing settings. The in-app reference with copy buttons lives under **Settings → “URL schemes”**.
 
 ## Settings
 
-**Windows**
-
-- **Connection mode** — system proxy or TUN; applied on the next connection.
-- **Ser-Net service** — state, install, update and reinstall.
-- **Autostart** — launch at Windows sign-in without a UAC prompt.
-- **Protect traffic at startup** — on the next launch the app checks servers and connects to the fastest one.
-- **Appearance** — light, dark or system theme.
-- **Logs** — core and service journals for diagnostics.
-- **Updates** — built-in version checks plus a manual check under About.
-
-**Android**
-
-- **Route** — app lists for All traffic and Selected only, plus ad-domain blocking.
-- **Appearance** — light and dark theme.
-- **Logs** — connection and Xray journals for diagnostics.
-- **About** — version, core and HWID.
+- **Tunnel** — TLS fragmentation, multiplexing (mux), sniffing, routing profiles, preferred IP (AUTO/IPv4/IPv6), VPN DNS (Internal / Cloudflare `1.1.1.1` / Google `8.8.8.8`), MTU (auto, 1280, 1400, 1500). Most of them apply on the next connection; fragmentation reconnects immediately if the server supports TLS/REALITY.
+- **Connection** — connection mode (system proxy or TUN), Ser-Net service (install, update, reinstall), auto-connect (check servers and connect to the fastest one at startup), local proxy (SOCKS5 `127.0.0.1:10808` and HTTP `127.0.0.1:10809`, SOCKS5 auth), network (capture system DNS, block UDP), the “Ads and trackers” switch.
+- **Route** — routing mode and rules (“How the internet works”).
+- **Latency test** — check method (Ser-Net, GET, HEAD, TCP, ICMP), test URL for HTTP modes and timeout (1–15 s; default 3 s).
+- **Theme** — light, dark or system.
+- **Launch with Windows** — start at sign-in without a UAC prompt.
+- **URL schemes** — `sernet://` command reference with copy buttons.
+- **Logs** — core and service journals for the last minute, with copy.
+- **About** — app version, Xray-core version, service version, HWID, device, update checks and the “Beta updates” switch.
 
 > [!WARNING]
 > A subscription URL is access to your account. Do not post it in chats or attach it to issues. Logs without the link are enough for diagnostics.
@@ -243,10 +173,10 @@ The in-app reference with copy buttons lives under **Settings → “URL schemes
 ## Troubleshooting
 
 - **No servers appeared** — check the subscription link and press “Refresh”. A failed download keeps the previous list.
-- **Cannot connect on Windows** — try another server and check the connection mode. For TUN, make sure the Ser-Net service is installed.
-- **Cannot connect on Android** — make sure creating a VPN connection is allowed and try another server. MIUI and similar firmware may stop VPN in the background: allow the app to run without restrictions.
+- **“Device limit exceeded”** — the panel limits devices by HWID. Remove an old device in the provider dashboard and refresh the subscription.
+- **Cannot connect** — try another server and check the connection mode. For TUN, make sure the Ser-Net service is installed.
+- **Hysteria2 does not work** — make sure the network allows UDP/QUIC to the server on its port. The connection is confirmed by an end-to-end check through the tunnel (HTTPS GET `https://www.gstatic.com/generate_204`, expecting HTTP 204; in system proxy mode through the local HTTP proxy). An `insecure=1` profile without `pinSHA256` is rejected by Xray; the ping tooltip shows that reason.
 - **A site takes the wrong route** — check the mode, the relevant rule list, and apply pending changes.
-- **The APK will not install** — download the build for your device architecture; on modern phones that is `arm64-v8a`.
 - **Need details** — open “Settings” → “Logs”, copy the journal and attach it to your report.
 
 ## Support
@@ -255,11 +185,11 @@ The in-app reference with copy buttons lives under **Settings → “URL schemes
 - Telegram: [@secureNet_Support_new](https://t.me/secureNet_Support_new)
 - Bugs and ideas: [GitHub Issues](https://github.com/bgkv44/Ser-Net/issues)
 
-Include the platform, the version from About and attach logs. Never send your subscription link or passwords.
+Include the version from About and attach logs. Never send your subscription link or passwords.
 
 ## Source code
 
-This repository publishes ready-to-use builds for Windows and Android, texts and the user guide. Application source code is not hosted here, so the program cannot be built from this repository — use the files on the [releases page](https://github.com/bgkv44/Ser-Net/releases).
+This repository publishes ready-to-use builds, documentation and the user guide. Application source code is not hosted here, so the program cannot be built from this repository — use the files on the [releases page](https://github.com/bgkv44/Ser-Net/releases).
 
 ## Important
 
