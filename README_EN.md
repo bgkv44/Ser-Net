@@ -30,19 +30,19 @@
 
 ## About
 
-Ser-Net is a Windows desktop VPN client built on [Xray-core](https://github.com/XTLS/Xray-core). It reads servers from a standard provider subscription link and lets you choose one of three modes: keep Russian sites direct, route all traffic through the VPN, or tunnel only the sites and applications you pick.
+Ser-Net is a Windows desktop VPN client built on [Xray-core](https://github.com/XTLS/Xray-core). It reads servers from a standard provider subscription link or a single server link and lets you choose one of three modes: keep Russian sites direct, route all traffic through the VPN, or tunnel only the sites and applications you pick.
 
 > [!NOTE]
 > Ser-Net does not provide VPN servers, subscriptions or infrastructure access. You need your own compatible link or subscription from a provider.
 
 ## Android version
 
-Ser-Net is also available for Android: a `VpnService` tunnel, per-app routing, a Quick Settings tile and the same subscriptions as on desktop.
+Ser-Net is also available for Android: a tunnel through the system `VpnService`, per-app selection, a quick settings tile and the same subscriptions as on the desktop. It supports the same protocols, including Hysteria2 (enabled in `1.0.0-beta.1.6.1`; older APKs, including `1.0.0-beta.1.6`, do not have it).
 
-- Repository and docs: [bgkv44/Ser-Net-android](https://github.com/bgkv44/Ser-Net-android)
-- Download APKs: [releases page](https://github.com/bgkv44/Ser-Net-android/releases) — current version `1.0.0-beta.1.6`, builds for `arm64-v8a`, `armeabi-v7a`, `x86` and `x86_64`.
+- Repository and description: [bgkv44/Ser-Net-android](https://github.com/bgkv44/Ser-Net-android)
+- Download APK: [releases page](https://github.com/bgkv44/Ser-Net-android/releases) — builds for `arm64-v8a`, `armeabi-v7a`, `x86` and `x86_64`.
 
-The Android build ships separately from Windows and keeps its own version line: its own app and versionCode.
+The Android version is built separately from Windows and follows its own version line: it has its own app and its own versionCode.
 
 ## Screenshots
 
@@ -62,12 +62,12 @@ The Android build ships separately from Windows and keeps its own version line: 
 
 | Feature | Details |
 |---|---|
-| **Subscriptions** | Several links at once, the active subscription's servers on the main screen, and per-card refresh without switching the others. |
+| **Subscriptions** | Several links at once, single server links (`vless://`, `vmess://`, `trojan://`, `ss://`, `hy2://`, `hysteria2://`), the active subscription's servers on the main screen, and per-card refresh without switching the others. |
 | **Subscription data** | Traffic used, expiry date, HWID status and a provider dashboard button when the subscription exposes them. |
-| **Server selection** | Search by name or country, TCP latency checks, an available-only filter, and fastest-server picking with confirmation. |
+| **Server selection** | Search by name or country, latency checks (Ser-Net by default — a real HTTP request through the server; also GET/HEAD, TCP, ICMP), an available-only filter, and fastest-server picking with confirmation. |
 | **Routing** | Three modes, ready-made service presets, custom domains and IPs, list import and export. |
 | **Tunnel modes** | System proxy without administrator rights, or TUN through the Ser-Net service for system-wide traffic. |
-| **DPI evasion** | TLS fragmentation for TLS/REALITY profiles when connections are blocked by SNI. |
+| **DPI evasion** | TLS fragmentation for TLS/REALITY profiles over TCP when connections are blocked by SNI; not applied to Hysteria2 (QUIC/UDP). |
 | **Automation** | Launch at Windows sign-in, auto-connect to the fastest server at startup, and `sernet://` links for shortcuts. |
 | **Diagnostics** | Core and service logs, core version, service state and update checks inside the app. |
 
@@ -79,20 +79,23 @@ The Android build ships separately from Windows and keeps its own version line: 
 | VMess | ✅ |
 | Trojan | ✅ |
 | Shadowsocks | ✅ |
+| Hysteria2 | ✅ Windows and Android |
 
-Hysteria2 is not supported: Xray-core does not work with it.
+Hysteria2 (`hy2://`, `hysteria2://`, JSON subscriptions) runs through the built-in Xray-core outbound (`protocol: "hysteria"`, version 2) on Windows and in the Android version (in APKs from `1.0.0-beta.1.6.1`; older APKs do not have it): TLS, `salamander`/`gecko` obfs, port hopping (`mport`/multi-port, `hop-interval`), `pinSHA256` and `ech`. UDP must reach the server. `insecure=1` without `pinSHA256` is not supported (Xray cannot turn TLS verification off), and the ping tooltip shows this reason. Hysteria2 latency checks always use an HTTP request through the server (`Ser-Net`/`GET`/`HEAD`); TCP and ICMP are not used for it.
+
+A connection is reported as ready only after Xray starts, the TUN adapter (or the local proxy in system proxy mode) comes up, and an end-to-end check through the selected server passes: HTTPS GET `https://www.gstatic.com/generate_204` with certificate verification, expecting HTTP 204. In TUN mode the check goes directly through the adapter; in system proxy mode it goes through the local HTTP proxy `127.0.0.1:10809`. Errors are classified as «Локация недоступна», «Не удалось запустить туннель», «Нет доступа к интернету через выбранную локацию», «Не удалось проверить соединение», or «Соединение потеряно». The external IP is requested separately in the background for display only.
 
 ## Supported transports
 
-TCP · WebSocket (WS) · gRPC · XHTTP · HTTP
+TCP (raw) · WebSocket (WS) · gRPC · XHTTP (including splithttp) · HTTPUpgrade · mKCP
 
-The availability of a specific transport depends on the server configuration and its compatibility with Xray-core.
+Security: TLS, REALITY or none (Hysteria2 uses TLS 1.3/QUIC). The legacy `http` transport is migrated to XHTTP; `allowInsecure` was removed in Xray 26.11.9 and is not generated. Availability of a specific combination depends on the server configuration.
 
 ## Connection modes
 
 | Mode | Behaviour |
 |---|---|
-| **System proxy** | Sets a local proxy in Windows settings. Works without administrator rights; apps that honour system proxy settings use it. |
+| **System proxy** | Sets a local proxy in Windows settings. Works without administrator rights; apps that honour system proxy settings use it. Local ports: SOCKS5 `127.0.0.1:10808`, HTTP `127.0.0.1:10809`. |
 | **TUN** | Brings up a virtual network interface and routes traffic for the whole system. Requires the installed Ser-Net service and a UAC confirmation during installation. |
 
 ## Routing
@@ -103,7 +106,7 @@ The availability of a specific transport depends on the server configuration and
 | **All traffic through VPN** | Everything is tunnelled except local networks and your exceptions. In system proxy mode it is labelled “Traffic through proxy”. |
 | **Selected only** | Only rules in the “Through VPN” list are tunnelled; everything else stays direct. Ad-domain blocking works in this mode. |
 
-On an active connection, changes are marked as pending and applied with the **Apply** button. If a subscription ships a ready-made JSON config, routing is controlled by the provider.
+On an active connection, changes are marked as pending and applied with the **Apply** button. A JSON array of configs is split into servers, and Ser-Net routing settings control them. If a subscription ships a single ready-made JSON config without a server list, it is used as-is with the provider's routing.
 
 ## Requirements
 
@@ -125,10 +128,10 @@ Current builds are marked **beta**: test versions that may change between releas
 ## First connection
 
 1. Open **Subscriptions** in the bottom navigation.
-2. Click **Add subscription**, paste the link and press **Load**. Pasting straight from the clipboard works too.
-3. With several subscriptions, press **Select** on the one you need; its servers appear on the main screen.
-4. On the **Connection** screen pick a server and press the round power button. Or press **Connect to fastest server**: the app checks the nodes and asks you to confirm.
-5. Adjust the connection and routing modes in settings if needed.
+2. Click **Add subscription**, paste the link and press **Load**. Pasting straight from the clipboard works too. The same field accepts a single server link (`hy2://`, `hysteria2://`, `vless://`, `vmess://`, `trojan://`, `ss://`): the server is added to the list at once, without a subscription. Loading and refreshing a subscription also works while the VPN is connected; a new subscription does not switch the active one.
+3. With several subscriptions, press **Select** on the one you need; its servers appear on the main screen. While the VPN is connected, the app asks you to confirm disconnecting and switching with the “Disable protection” button.
+4. On the **Connection** screen pick a server and press the round power button. Or press **Connect to fastest server**: the app checks the nodes, picks the one with the lowest latency and asks you to confirm.
+5. Adjust the connection mode (“Connection”) and routing mode (“Route”) in settings if needed.
 
 ## `sernet://` commands
 
@@ -136,31 +139,33 @@ Commands control the app from a shortcut, script or another application. Replace
 
 | Command | Action |
 |---|---|
-| `sernet://connect` | Connect to the selected server, or start fastest-server picking when none is selected. |
-| `sernet://open` | Show the window and connect if the VPN is not running. |
-| `sernet://disconnect` | Disconnect the VPN. |
+| `sernet://connect` | Connect to the selected server, or start fastest-server picking when none is selected. If the VPN is already connected, the command does not switch it. |
+| `sernet://open` | Show the window and connect if the VPN is not running and no other operation is in progress. |
+| `sernet://disconnect` | Disconnect the VPN (including a connection attempt in progress). |
 | `sernet://toggle` | Turn the VPN on if it is off, and vice versa. |
-| `sernet://best` | Check servers and pick the fastest one. |
-| `sernet://refresh` | Refresh the active subscription. |
-| `sernet://add/{url}` | Add a subscription from a URL-encoded link. |
-| `sernet://server/{name-or-country-code}` | Select a server by country code or part of its name. |
+| `sernet://best` | Check servers and pick the fastest one; a new connection or a notably faster server needs confirmation. |
+| `sernet://refresh` | Refresh the active subscription (also works while the VPN is connected). |
+| `sernet://add/{url}` | Add an http/https subscription from a URL-encoded link; while connected, the new subscription does not switch the active one. |
+| `sernet://server/{name-or-country-code}` | Select a supported server by exact country code or part of its name. |
 | `sernet://routing/off` | Return to Smart mode; manual rules are kept. |
 | `sernet://routing/mode/smart` | Enable Smart mode. |
 | `sernet://routing/mode/global` | Enable All traffic through VPN. |
 | `sernet://routing/mode/selective` | Enable Selected only. |
 | `sernet://routing/add/{base64}` | Import rules from base64url: JSON arrays `proxy`/`direct`/`block`, or a plain list. |
 
-The in-app reference with copy buttons lives under **Settings → “URL schemes”**.
+While the VPN is connected, routing changes made by commands take effect after pressing **Apply** in the routing settings. The in-app reference with copy buttons lives under **Settings → “URL schemes”**.
 
 ## Settings
 
-- **Connection mode** — system proxy or TUN; applied on the next connection.
-- **Ser-Net service** — state, install, update and reinstall.
-- **Autostart** — launch at Windows sign-in without a UAC prompt.
-- **Protect traffic at startup** — on the next launch the app checks servers and connects to the fastest one.
-- **Appearance** — light, dark or system theme.
-- **Logs** — core and service journals for diagnostics.
-- **Updates** — built-in version checks plus a manual check under About.
+- **Tunnel** — TLS fragmentation, multiplexing (mux), sniffing, routing profiles, preferred IP (AUTO/IPv4/IPv6), VPN DNS (Internal / Cloudflare `1.1.1.1` / Google `8.8.8.8`), MTU (auto, 1280, 1400, 1500). Most of them apply on the next connection; fragmentation reconnects immediately if the server supports TLS/REALITY.
+- **Connection** — connection mode (system proxy or TUN), Ser-Net service (install, update, reinstall), auto-connect (check servers and connect to the fastest one at startup), local proxy (SOCKS5 `127.0.0.1:10808` and HTTP `127.0.0.1:10809`, SOCKS5 auth), network (capture system DNS, block UDP), the “Ads and trackers” switch.
+- **Route** — routing mode and rules (“How the internet works”).
+- **Latency test** — check method (Ser-Net, GET, HEAD, TCP, ICMP), test URL for HTTP modes and timeout (1–15 s; default 3 s).
+- **Theme** — light, dark or system.
+- **Launch with Windows** — start at sign-in without a UAC prompt.
+- **URL schemes** — `sernet://` command reference with copy buttons.
+- **Logs** — core and service journals for the last minute, with copy.
+- **About** — app version, Xray-core version, service version, HWID, device, update checks and the “Beta updates” switch.
 
 > [!WARNING]
 > A subscription URL is access to your account. Do not post it in chats or attach it to issues. Logs without the link are enough for diagnostics.
@@ -168,7 +173,9 @@ The in-app reference with copy buttons lives under **Settings → “URL schemes
 ## Troubleshooting
 
 - **No servers appeared** — check the subscription link and press “Refresh”. A failed download keeps the previous list.
+- **“Device limit exceeded”** — the panel limits devices by HWID. Remove an old device in the provider dashboard and refresh the subscription.
 - **Cannot connect** — try another server and check the connection mode. For TUN, make sure the Ser-Net service is installed.
+- **Hysteria2 does not work** — make sure the network allows UDP/QUIC to the server on its port. The connection is confirmed by an end-to-end check through the tunnel (HTTPS GET `https://www.gstatic.com/generate_204`, expecting HTTP 204; in system proxy mode through the local HTTP proxy). An `insecure=1` profile without `pinSHA256` is rejected by Xray; the ping tooltip shows that reason.
 - **A site takes the wrong route** — check the mode, the relevant rule list, and apply pending changes.
 - **Need details** — open “Settings” → “Logs”, copy the journal and attach it to your report.
 
